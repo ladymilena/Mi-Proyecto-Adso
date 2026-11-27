@@ -1,0 +1,4 @@
+name: local
+variables:
+  - name: contentId
+    value: 6b078b59ee501071f3b440dc

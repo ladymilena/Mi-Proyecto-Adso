@@ -1,0 +1,37 @@
+meta {
+  name: 04 - Asignación Masiva de Rol (role ignorado)
+  type: http
+  seq: 4
+}
+
+post {
+  url: {{baseUrl}}/api/dev/users
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "success": true,
+    "data": {
+      "id": "3f2b8c1e-9a4d-4e7b-8c55-1d2f6a7b9e10",
+      "email": "prueba1@correo.com",
+      "name": "Usuario Prueba"
+    }
+  }
+}
+
+tests {
+  test("Asignación Masiva de Rol (role ignorado)", function () {
+    expect(res.status).to.equal(201);
+    expect(res.body.data.role).to.equal("user");
+  });
+}
+
+docs {
+  El atacante intenta crearse como admin. El controlador nunca toma el rol del body.
+}
